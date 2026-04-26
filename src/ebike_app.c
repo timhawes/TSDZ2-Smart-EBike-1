@@ -3489,6 +3489,7 @@ static void uart_send_metrics_package(void)
 	ui8_tx_buffer[18] = (uint8_t)(ui16_adc_torque & 0xFF);
 	ui8_tx_buffer[19] = (uint8_t)(ui16_motor_speed_erps >> 8);
 	ui8_tx_buffer[20] = (uint8_t)(ui16_motor_speed_erps & 0xFF);
+	uint16_t ui16_battery_voltage_filtered_x1000 = ui16_battery_voltage_filtered_x10 * 100;
 	ui8_tx_buffer[21] = (uint8_t)(ui16_battery_voltage_filtered_x1000 >> 8);
 	ui8_tx_buffer[22] = (uint8_t)(ui16_battery_voltage_filtered_x1000 & 0xFF);
 	ui8_tx_buffer[23] = ui8_battery_current_filtered_x10;
